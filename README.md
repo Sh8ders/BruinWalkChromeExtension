@@ -1,20 +1,34 @@
 # BruinWalkChromeExtension
 
-This is Google Chrome extension called "UCLA BruinWalk Ratings - Easy Access"
-It adds BruinWalk.com professor ratings to class registration pages in the student UCLA web portal.
+"UCLA BruinWalk Ratings - Easy Access" adds BruinWalk.com professor ratings to class pages in UCLA's web portal. This fork (version 0.1.0) works in Firefox, Zen and other Firefox-based browsers.
 
-Chrome Store page: https://chrome.google.com/webstore/detail/ucla-bruinwalk-ratings-ea/iohhcbccamefhmjnppendeffiapogjfg
+Original Chrome Store page (the store now carries a different, closed-source 1.x extension): https://chrome.google.com/webstore/detail/ucla-bruinwalk-ratings-ea/iohhcbccamefhmjnppendeffiapogjfg
 
-Current Version in this Branch: 0.0.8 in progress
+## What it does
 
-Work that needs to be done:
-- Improve search result matching (use coursename to make it more accurate)
-- Check dictionary for class abbreviations
+- **Public Schedule of Classes (sa.ucla.edu):** puts a colored rating button next to every instructor. Green means above 3.5, red means below 2, and grey N/A means the instructor isn't on BruinWalk.
+- **Hovering the button** opens a popup with:
+  - the professor's Overall rating
+  - their rating for this course
+  - Easiness, Workload, Clarity and Helpfulness
+  - the most recent grade distribution BruinWalk has for this professor in this course
+- **Clicking the button** opens the professor's BruinWalk page for that course.
+- **MyUCLA (be.my.ucla.edu):** the class planner, study list and class search get the same buttons.
 
+How professors are matched: UCLA lists instructors as "Last, F.". The extension first looks for that name in the professors BruinWalk lists for the course (`/classes/<course>/`). If the name isn't there, it searches BruinWalk by name and marks the result as a "possible match" in the popup.
+
+Lookups go through the background script, which only fetches `https://www.bruinwalk.com/` and caches pages for 30 minutes. It makes at most 6 requests at a time, and only for rows that are on or near the screen.
+
+## Known limitations
+
+- **MyUCLA is untested on the live site.** It needs a UCLA login, so the be.my.ucla.edu selectors follow the 2024 page structure and were only tested against a local copy of that markup.
+- **BruinWalk's own professor page sometimes fails.** For some professors, `/professors/<name>/all/` returns a server error. The popup then shows the overall rating from BruinWalk's search and the breakdown for this course.
+- **Grade charts show the most recent quarter only.**
+- **Chrome:** current Chrome no longer runs Manifest V2 extensions, so this build is for Firefox and Firefox-based browsers.
 
 ## Firefox / Zen
 
-This fork (version 0.0.9) adds Firefox support. It also runs in Zen and other Firefox-based browsers, version 140 or newer. The extension ID is `bruinwalk-ratings@sh8ders`.
+Works in Firefox and Firefox-based browsers like Zen, version 140 or newer. The extension ID is `bruinwalk-ratings@sh8ders`.
 
 ### Quick test (removed when the browser restarts)
 
