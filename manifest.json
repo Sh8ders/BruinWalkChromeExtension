@@ -1,42 +1,57 @@
 {
   "manifest_version": 2,
-
   "name": "UCLA BruinWalk Ratings - Easy Access",
-  "description": "Adds Bruin Walk professor ratings in class search results",
-  "version": "0.0.8",
+  "description": "Adds BruinWalk professor ratings, rating breakdowns and grade distributions to UCLA class search results",
+  "version": "0.1.0",
   "short_name": "EZ BruinWalk Ratings",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bruinwalk-ratings@sh8ders",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
   "background": {
-      "persistent": true,
-      "scripts": [ "background.js" ]
-   },
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
   "content_scripts": [
     {
-      "matches": ["*://sa.ucla.edu/*"],
-      "js": ["jquery.js", "saUclaEduMain.js"],
+      "matches": [
+        "*://sa.ucla.edu/*"
+      ],
+      "js": [
+        "bruinwalk.js",
+        "saUclaEduMain.js"
+      ],
       "run_at": "document_end"
     },
     {
-      "matches": [ "*://sa.ucla.edu/*"],
-      "css": [ "saUclaEduMain.css" ],
-      "run_at": "document_end"
-    },
-    {
-      "matches": [ "*://be.my.ucla.edu/*"],
-      "css": [ "beUclaEduMain.css" ],
-      "run_at": "document_end"
-    },
-    {
-      "matches": ["*://be.my.ucla.edu/*"],
-      "js": ["jquery.js", "beUclaEduMain.js"],
+      "matches": [
+        "*://be.my.ucla.edu/*"
+      ],
+      "js": [
+        "bruinwalk.js",
+        "beUclaEduMain.js"
+      ],
       "run_at": "document_end"
     }
   ],
   "permissions": [
-    "http://www.bruinwalk.com/*",
-    "activeTab"
+    "https://www.bruinwalk.com/*"
   ],
-  "icons": { 
+  "icons": {
     "16": "icon16.png",
     "48": "icon48.png",
-    "128": "icon128.png" }
+    "128": "icon128.png"
+  }
 }
