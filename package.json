@@ -1,0 +1,13 @@
+{
+  "name": "bruinwalk-ratings-easy-access",
+  "version": "0.0.9",
+  "private": true,
+  "description": "UCLA BruinWalk Ratings - Easy Access (Chrome + Firefox)",
+  "scripts": {
+    "lint": "web-ext lint --ignore-files package.json package-lock.json README.md",
+    "build": "web-ext build --overwrite-dest --ignore-files package.json package-lock.json README.md"
+  },
+  "devDependencies": {
+    "web-ext": "^10.10.0"
+  }
+}

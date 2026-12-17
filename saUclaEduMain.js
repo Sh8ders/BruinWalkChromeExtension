@@ -15,12 +15,13 @@
 
 // ** FUNCTIONS for sa.ucla.edu pages aka class searches in catalog ** //
 var timeout = null;
-document.addEventListener("DOMSubtreeModified",
-function()
+// DOMSubtreeModified was removed from Chrome (127+) and is deprecated in Firefox,
+// so watch the page with a MutationObserver instead (same 1s debounce).
+new MutationObserver(function()
 {
   if(timeout)clearTimeout(timeout);
   timeout = setTimeout(listener, 1000);
-}, false);
+}).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 
 // this is called whenever DOM is modifies
 function listener()
@@ -136,7 +137,7 @@ function getInstSearchRes(bwalkButton){
     {
       method: 'GET',
       action: 'xhttp',
-      url: 'http://www.bruinwalk.com/search/?category=professors&q=' + uriInstName ,
+      url: 'https://www.bruinwalk.com/search/?category=professors&q=' + uriInstName ,
       data: '',
     }, 
     // callback function after background.js replies
@@ -187,7 +188,7 @@ function getInstSearchRes(bwalkButton){
             else if(score > 3.5) bwalkButton.className = "inst-button-bwalk inst-rating-good";
 
             var seeMoreLink = tempDiv.getElementsByClassName("sr-info")[i].getElementsByClassName("see-more")[0];
-            var instPageUrl = "http://www.bruinwalk.com" + seeMoreLink.href.substring(seeMoreLink.href.indexOf("/professors")) +"all";
+            var instPageUrl = "https://www.bruinwalk.com" + seeMoreLink.href.substring(seeMoreLink.href.indexOf("/professors")) +"all";
             bwalkButton.href = instPageUrl;
             bwalkButton.target = "_blank";
             bwalkButton.setAttribute("inst-all-page",instPageUrl);
@@ -295,7 +296,7 @@ function instButtEvLis(instBut) {
         titleDiv.append("This professor cannot be found at BruinWalk. Click to see search results");
         popup.appendChild(titleDiv);
 
-        instBut.href = 'http://www.bruinwalk.com/search/?category=professors&q=' + encodeURI(instBut.getAttribute("inst-name"));
+        instBut.href = 'https://www.bruinwalk.com/search/?category=professors&q=' + encodeURI(instBut.getAttribute("inst-name"));
         instBut.target = "_blank";
 
         popupCont.appendChild(popup);
@@ -352,7 +353,7 @@ function createGenInstRatingTable(ratingRows){
 // creates Grades table from bwalk for popups
 function createClassGradeDist(instBut){
 
-  var instPageUrl = "http://www.bruinwalk.com/professors/" + instBut.getAttribute("found-tag").replace(/\s/g, '-').toLowerCase() +"/"+ instBut.getAttribute("course-name").toLowerCase() +"/";
+  var instPageUrl = "https://www.bruinwalk.com/professors/" + instBut.getAttribute("found-tag").replace(/\s/g, '-').toLowerCase() +"/"+ instBut.getAttribute("course-name").toLowerCase() +"/";
   var gradesTable = document.createElement('table');
   gradesTable.className = "grades-dist-table";
   // this uses backgrouns.js to retrive the HTML text from the course page
